@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  log-generator:
+    build:
+      context: ./log-generator
+      dockerfile: Dockerfile
+    container_name: log-master-generator
+    volumes:
+      # TODO 호스트의 logs 디렉토리와 컨테이너의 /logs 디렉토리 공유 
+      - /Users/goofy.l/Study/data-engineer-project/project1/logs:/logs:rw
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 128M
+        reservations:
+          cpus: '0.25'
+          memory: 64M
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    # 컨테이너 헬스체크
+    healthcheck:
+      test: ["CMD", "test", "-f", "/logs/access.log"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+

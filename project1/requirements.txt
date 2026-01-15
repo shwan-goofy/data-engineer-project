@@ -1,0 +1,19 @@
+# The Log Master - Python Dependencies
+# 
+# 이 프로젝트는 주로 Python 표준 라이브러리를 사용합니다.
+# 추가 패키지가 필요한 경우 아래에 추가하세요.
+
+# 표준 라이브러리만 사용 (기본 구현)
+# - collections (Counter, defaultdict)
+# - re (정규식)
+# - typing (타입 힌트)
+# - pathlib (경로 처리)
+# - datetime (시간 처리)
+
+# Bonus 과제를 위한 선택적 패키지
+# pytest>=7.0.0          # 테스트 작성 시
+# pytest-cov>=4.0.0      # 테스트 커버리지 측정 시
+# mypy>=1.0.0            # 타입 체킹 시
+# black>=23.0.0          # 코드 포맷팅 시
+# flake8>=6.0.0          # 린팅 시
+
